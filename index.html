@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADL Tiling Limited — Quality Tiling Christchurch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#0C1315;--s1:#111C1F;--s2:#182529;--gld:#2E9E9B;--glt:#46C2BC;--bord:rgba(46,158,155,.24);--bdim:rgba(46,158,155,.10);--text:#EAF1F0;--body:rgba(198,214,213,.75);--muted:rgba(130,150,149,.55)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--dk);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0;transition:background .35s,box-shadow .35s}
+nav.scrolled{background:rgba(15,17,23,.95);backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.055)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.nav-logo span{color:var(--gld)}
+.nav-links{display:flex;align-items:center;gap:2.2rem}
+.nav-links a{text-decoration:none;color:var(--body);font-size:.84rem;font-weight:500;letter-spacing:.01em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:.6rem 1.4rem;background:var(--gld);color:#fff;border-radius:6px;font-family:'Playfair Display',serif;font-size:.84rem;font-weight:700;text-decoration:none;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--glt);transform:translateY(-1px)}
+@media(max-width:660px){.nav-links>a{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding-bottom:8rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('homepage.jpg');background-size:cover;background-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,17,23,1) 0%,rgba(15,17,23,.7) 45%,rgba(15,17,23,.35) 100%)}
+.hero-geo{position:absolute;top:0;right:0;width:40vw;height:100%;background:linear-gradient(135deg,transparent 50%,rgba(184,122,53,.06) 100%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:820px;padding:0 2rem}
+.hero-tag{display:inline-flex;align-items:center;gap:.55rem;background:var(--bdim);border:1px solid var(--bord);border-radius:30px;padding:.35rem 1rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gld);margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:var(--text);margin-bottom:1.25rem}
+.hero h1 em{font-style:italic;color:var(--gld)}
+.hero-sub{font-size:1.06rem;color:var(--body);line-height:1.74;max-width:500px;margin-bottom:2.3rem}
+.hero-btns{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.92rem 2.1rem;background:var(--gld);color:#fff;border-radius:7px;font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;text-decoration:none;transition:background .2s,transform .2s;white-space:nowrap}
+.btn-primary:hover{background:var(--glt);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.92rem 1.9rem;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.16);border-radius:7px;font-size:.89rem;font-weight:500;text-decoration:none;transition:border-color .2s,background .2s;white-space:nowrap}
+.btn-ghost:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.06)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.55rem;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--gld),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* TRUST STRIP */
+.trust{background:var(--s1);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.trust-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;padding:2.2rem 1rem;border-right:1px solid rgba(255,255,255,.06);text-align:center}
+.trust-item:last-child{border-right:none}
+.trust-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--gld);line-height:1}
+.trust-lbl{font-size:.69rem;font-weight:500;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+@media(max-width:580px){.trust-inner{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:none}.trust-item:nth-child(3){border-right:1px solid rgba(255,255,255,.06)}}
+
+/* SECTION BASE */
+section{padding:7rem 1.5rem}
+.section-eye{font-size:.63rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gld);margin-bottom:.65rem;display:flex;align-items:center;gap:.65rem}
+.section-eye::after{content:'';flex:0 0 26px;height:1px;background:var(--gld);opacity:.5}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--text)}
+h2 em{font-style:italic;color:var(--gld)}
+.section-sub{font-size:.95rem;color:var(--body);line-height:1.8;margin-top:.65rem}
+
+/* SERVICES */
+.services{background:var(--dk)}
+.services-head{text-align:center;max-width:600px;margin:0 auto 3.8rem}
+.services-head .section-eye{justify-content:center}
+.services-head .section-eye::after{display:none}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:1120px;margin:0 auto}
+.svc-card{background:var(--s1);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2.2rem 2rem;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--bdim) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:var(--bord);transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{width:50px;height:50px;background:var(--bdim);border:1px solid var(--bord);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;color:var(--gld)}
+.svc-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+.svc-desc{font-size:.84rem;color:var(--body);line-height:1.74}
+@media(max-width:760px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.services-grid{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{background:var(--s1);padding:8rem 1.5rem;clip-path:polygon(0 4%,100% 0,100% 96%,0 100%)}
+.about-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;max-width:1120px;margin:0 auto}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.9rem}
+.about-img-grid .ai-main{grid-column:1/-1;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.about-img-grid .ai-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.about-img-grid .ai-main:hover img{transform:scale(1.04)}
+.about-img-grid .ai-sub{border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.about-img-grid .ai-sub img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.about-img-grid .ai-sub:hover img{transform:scale(1.05)}
+.about-text{display:flex;flex-direction:column;gap:.1rem}
+.about-text p{font-size:.94rem;color:var(--body);line-height:1.83;margin-top:1rem}
+.about-tag{display:inline-flex;align-items:center;gap:.55rem;background:var(--bdim);border:1px solid var(--bord);border-radius:30px;padding:.42rem 1.1rem;font-size:.74rem;font-weight:600;color:var(--gld);margin-top:1.8rem;align-self:flex-start}
+@media(max-width:860px){.about-inner{grid-template-columns:1fr}.about-img-grid{max-width:550px}}
+
+/* GALLERY */
+.gallery{background:var(--dk);padding:7rem 1.5rem}
+.gallery-head{text-align:center;max-width:580px;margin:0 auto 3rem}
+.gallery-head .section-eye{justify-content:center;}.gallery-head .section-eye::after{display:none}
+.gallery-wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem}
+.gal-row{display:grid;gap:1.1rem}
+.gal-row:first-child{grid-template-columns:1.2fr 1fr 1fr}
+.gal-row:last-child{grid-template-columns:1fr 1.4fr}
+.gal-item{border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.gal-row:last-child .gal-item:last-child{aspect-ratio:16/9}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,17,23,.45) 0%,transparent 50%);opacity:0;transition:opacity .3s}
+.gal-item:hover::after{opacity:1}
+@media(max-width:720px){.gal-row:first-child{grid-template-columns:1fr 1fr}.gal-row:last-child{grid-template-columns:1fr}}
+
+/* REVIEWS */
+.reviews{background:var(--s1);padding:8rem 1.5rem;clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
+.reviews-inner{max-width:1120px;margin:0 auto}
+.reviews-head{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.reviews-head-text{}
+.rating-badge{display:flex;align-items:center;gap:1rem;background:var(--bdim);border:1px solid var(--bord);border-radius:14px;padding:1.2rem 1.6rem;white-space:nowrap}
+.rat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;color:var(--text);line-height:1}
+.rat-right{}
+.rat-stars{color:#f59e0b;font-size:1rem;letter-spacing:.14em;margin-bottom:.15rem}
+.rat-label{font-size:.72rem;color:var(--muted);letter-spacing:.05em}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-bottom:2.5rem}
+.rev-card{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.9rem;transition:border-color .25s,transform .2s}
+.rev-card:hover{border-color:var(--bord);transform:translateY(-3px)}
+.rev-stars{color:#f59e0b;font-size:.9rem;letter-spacing:.12em;margin-bottom:1rem}
+.rev-text{font-size:.87rem;color:var(--body);line-height:1.78;font-style:italic;margin-bottom:1.3rem}
+.rev-meta{display:flex;align-items:center;gap:.8rem}
+.rev-avatar{width:38px;height:38px;border-radius:50%;background:var(--bdim);border:1px solid var(--bord);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.75rem;font-weight:800;color:var(--gld);flex-shrink:0}
+.rev-name{font-size:.85rem;font-weight:600;color:var(--text)}
+.rev-loc{font-size:.72rem;color:var(--muted);margin-top:.1rem}
+@media(max-width:760px){.reviews-grid{grid-template-columns:1fr}.reviews-head{flex-direction:column}}
+
+/* CONTACT */
+.contact{background:var(--dk);padding:7rem 1.5rem}
+.contact-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.contact-info{position:sticky;top:7rem}
+.contact-info h2{margin-bottom:1rem}
+.contact-info>p{font-size:.94rem;color:var(--body);line-height:1.82;margin-bottom:2.2rem}
+.c-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.4rem}
+.c-ico{width:42px;height:42px;background:var(--bdim);border:1px solid var(--bord);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gld)}
+.c-lbl{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.18rem}
+.c-val{font-size:.92rem;color:var(--text);font-weight:500}
+.c-val a{color:var(--text);text-decoration:none;transition:color .2s}
+.c-val a:hover{color:var(--gld)}
+.form-card{background:var(--s1);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:2.6rem}
+form label{display:block;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.38rem;margin-top:1.1rem}
+form label:first-of-type{margin-top:0}
+form input,form select,form textarea{width:100%;padding:.78rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+form input::placeholder,form textarea::placeholder{color:rgba(145,135,122,.3)}
+form select option{background:var(--s2)}
+form input:focus,form select:focus,form textarea:focus{border-color:rgba(184,122,53,.5)}
+form textarea{resize:vertical;min-height:130px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-submit{width:100%;margin-top:1.7rem;padding:.96rem;background:var(--gld);color:#fff;border:none;border-radius:8px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;letter-spacing:.03em;cursor:pointer;transition:background .2s,transform .15s}
+.form-submit:hover{background:var(--glt);transform:translateY(-1px)}
+.form-note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.75rem}
+.form-success{display:none;text-align:center;padding:3rem 1rem}
+.form-success.show{display:block}
+.form-success h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;margin-bottom:.5rem}
+.form-success p{font-size:.9rem;color:var(--body);line-height:1.7}
+@media(max-width:760px){.contact-inner{grid-template-columns:1fr}.contact-info{position:static}.frow{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--s1);border-top:1px solid rgba(255,255,255,.06);padding:2.8rem 1.5rem}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.footer-logo{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.footer-logo span{color:var(--gld)}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s}
+.footer-links a:hover{color:var(--gld)}
+.footer-copy{font-size:.74rem;color:var(--muted)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .65s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* rotating hero */
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.hero-slide.active{opacity:1}
+/* hero review widget */
+.hero-review{display:inline-flex;align-items:center;gap:.75rem;margin-top:1.9rem;padding:.7rem 1.1rem;border-radius:12px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);text-decoration:none}
+.hero-review .hrs{color:#f59e0b;letter-spacing:.14em;font-size:.92rem;line-height:1}
+.hero-review .hrt{font-size:.8rem;color:var(--body)}.hero-review .hrt b{color:var(--text);font-weight:600}
+/* service cards with photos */
+.svc-card{padding:0}
+.svc-photo{aspect-ratio:16/10;overflow:hidden}
+.svc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.svc-card:hover .svc-photo img{transform:scale(1.06)}
+.svc-body{padding:1.5rem 1.7rem 1.9rem;position:relative;z-index:1}
+/* CTA card (replaces form) + map */
+.cta-card{background:var(--s1);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:2.4rem}
+.cta-card h3{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;margin-bottom:.5rem}
+.cta-card p{font-size:.9rem;color:var(--body);line-height:1.72;margin-bottom:1.5rem}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.95rem;border-radius:8px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;text-decoration:none;cursor:pointer;border:none;transition:.2s;margin-bottom:.75rem}
+.cta-btn.p{background:var(--gld);color:#fff}.cta-btn.p:hover{background:var(--glt);transform:translateY(-1px)}
+.cta-btn.g{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.16)}.cta-btn.g:hover{border-color:var(--gld);color:var(--gld)}
+.cta-map{margin-top:1.1rem;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);aspect-ratio:16/9}
+.cta-map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.25) contrast(1.02)}
+/* socials */
+.socials{display:flex;gap:.7rem;margin-top:1.9rem}
+.socials a{width:42px;height:42px;border-radius:10px;background:var(--bdim);border:1px solid var(--bord);display:flex;align-items:center;justify-content:center;color:var(--gld);transition:.2s}
+.socials a:hover{background:var(--gld);color:#fff;border-color:var(--gld)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.ex-badge{display:inline-block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.28rem .8rem;margin-top:.8rem}
+.rev-see{display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;color:var(--gld);font-size:.85rem;font-weight:600;text-decoration:none}
+.rev-see:hover{gap:.8rem}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">ADL <span>Tiling</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="nav-cta">Get a Quote →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('assets/tile-01.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/tile-11.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/tile-04.jpg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-geo"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+      Christchurch · New Zealand
+    </div>
+    <h1>Precision Tiling,<br>Beautiful <em>Results.</em></h1>
+    <p class="hero-sub">ADL Tiling Limited supplies and installs quality tiles throughout Christchurch — floors, walls, bathrooms, kitchens, and commercial spaces done right.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.62 4.86 2 2 0 0 1 3.6 2.68h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6.06 6.06l.97-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        Get a Free Quote
+      </a>
+      <a href="#gallery" class="btn-ghost">See Our Work</a>
+    </div>
+    <a class="hero-review" href="https://www.google.com/maps/search/ADL+Tiling+Christchurch" target="_blank" rel="noopener">
+      <span class="hrs">★★★★★</span>
+      <span class="hrt"><b>5.0</b> on Google</span>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-val">Supply</span>
+      <span class="trust-lbl">&amp; Install</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">All</span>
+      <span class="trust-lbl">Tile Types</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">Free</span>
+      <span class="trust-lbl">Quotes</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">Chch</span>
+      <span class="trust-lbl">Based &amp; Local</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-head reveal">
+    <p class="section-eye">What We Do</p>
+    <h2>Tiling for Every <em>Space</em></h2>
+    <p class="section-sub">From a single splashback to a full commercial fit-out — ADL Tiling supplies the tiles and installs them with precision.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-13.jpg" alt="Floor tiling by ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Floor Tiling</div>
+        <p class="svc-desc">Residential and commercial floor tile installation using porcelain, ceramic, stone and large-format tiles. Level substrate prep, precision cutting and lasting results.</p>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-02.jpg" alt="Wall tiling by ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Wall Tiling</div>
+        <p class="svc-desc">Feature walls, wet areas and full wall tile installations for bathrooms, laundries and living spaces. Clean lines, perfect alignment and professional grouting throughout.</p>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-06.jpg" alt="Bathroom tiling by ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Bathroom Tiling</div>
+        <p class="svc-desc">Complete bathroom tile transformations — floors, walls, shower niches and tricky wet-area details. Waterproofing done right before every tile goes down.</p>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-03.jpg" alt="Kitchen splashback tiling by ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Kitchen Splashbacks</div>
+        <p class="svc-desc">Tile splashbacks and kitchen wall tiling built to handle heat, splatter and daily use, while looking great. All sizes and tile types available.</p>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-10.jpg" alt="Commercial tiling by ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Commercial Tiling</div>
+        <p class="svc-desc">Offices, retail spaces, hospitality venues and commercial buildings across Christchurch. High-traffic-rated tiles, the right adhesives and project-managed start to finish.</p>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-photo"><img src="assets/tile-11.jpg" alt="Tile supply and selection at ADL Tiling, Christchurch" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-title">Tile Supply</div>
+        <p class="svc-desc">We carry a wide range of porcelain, ceramic, stone and mosaic tiles. Supply only, or supply and install, we'll help you choose the right tile for your project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-grid reveal">
+      <div class="ai-main">
+        <img src="assets/tile-01.jpg" alt="ADL Tiling bathroom installation, Christchurch" loading="lazy">
+      </div>
+      <div class="ai-sub">
+        <img src="assets/tile-08.jpg" alt="ADL Tiling shower and vanity, Christchurch" loading="lazy">
+      </div>
+      <div class="ai-sub">
+        <img src="assets/tile-05.jpg" alt="ADL Tiling feature wall detail, Christchurch" loading="lazy">
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-eye">Why ADL Tiling</p>
+      <h2>Supply, Install,<br><em>Done Properly.</em></h2>
+      <p>ADL Tiling Limited is a Christchurch-based tiling business that handles the whole job — supplying quality tiles and installing them to a high standard. When you work with us, you're not sourcing tiles from one place and hoping the installer shows up from another.</p>
+      <p>We work with homeowners on bathroom renovations and kitchen updates, and with builders and commercial clients on larger projects across the city. Every job gets the same attention to detail: proper substrate prep, clean cuts, precise grouting, and tiling that looks great and lasts.</p>
+      <p>Give us a call and we'll come out to look at the job, talk through your options, and give you a no-obligation quote.</p>
+      <div class="about-tag">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Christchurch, New Zealand
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head reveal">
+    <p class="section-eye">Our Work</p>
+    <h2>Tiles That <em>Transform</em></h2>
+    <p class="section-sub">A selection of recent tiling projects across Christchurch homes and commercial spaces.</p>
+  </div>
+  <div class="gallery-wrap">
+    <div class="gal-row">
+      <div class="gal-item reveal">
+        <img src="assets/tile-07.jpg" alt="Patterned mosaic floor tiling by ADL Tiling, Christchurch" loading="lazy">
+      </div>
+      <div class="gal-item reveal">
+        <img src="assets/tile-04.jpg" alt="Herringbone shower niche tiling, Christchurch" loading="lazy">
+      </div>
+      <div class="gal-item reveal">
+        <img src="assets/tile-11.jpg" alt="Glass shower room tiling, Christchurch" loading="lazy">
+      </div>
+    </div>
+    <div class="gal-row">
+      <div class="gal-item reveal">
+        <img src="assets/tile-09.jpg" alt="Modern open-plan floor tiling, Christchurch" loading="lazy">
+      </div>
+      <div class="gal-item reveal">
+        <img src="assets/tile-12.jpg" alt="Premium bathroom tiling by ADL Tiling, Christchurch" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-head reveal">
+      <div class="reviews-head-text">
+        <p class="section-eye">What Clients Say</p>
+        <h2>Quality You Can <em>Count On</em></h2>
+        <span class="ex-badge">Example reviews</span>
+      </div>
+      <div class="rating-badge reveal">
+        <div class="rat-num">5.0</div>
+        <div class="rat-right">
+          <div class="rat-stars">★★★★★</div>
+          <div class="rat-label">Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card reveal">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"ADL Tiling did a full bathroom renovation for us — floor, walls, shower, the lot. Immaculate workmanship, very tidy on site, and the finished result is stunning. Couldn't be happier."</p>
+        <div class="rev-meta">
+          <div class="rev-avatar">SC</div>
+          <div>
+            <div class="rev-name">Sarah C.</div>
+            <div class="rev-loc">Christchurch</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Used ADL for floor tiling in our new build. Andrew was easy to work with, turned up when he said he would, and the finish was excellent. The builder was impressed too. Will use again."</p>
+        <div class="rev-meta">
+          <div class="rev-avatar">MR</div>
+          <div>
+            <div class="rev-name">Mike R.</div>
+            <div class="rev-loc">Christchurch</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Great experience from start to finish. Helped us choose the right tiles, gave us a fair quote, and installed them perfectly. The splashback in our kitchen looks incredible. Highly recommend."</p>
+        <div class="rev-meta">
+          <div class="rev-avatar">JT</div>
+          <div>
+            <div class="rev-name">Jenny T.</div>
+            <div class="rev-loc">Christchurch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="rev-see" href="https://www.google.com/maps/search/ADL+Tiling+Christchurch" target="_blank" rel="noopener">See ADL Tiling on Google →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <p class="section-eye">Get in Touch</p>
+      <h2>Free Quote,<br><em>No Obligation</em></h2>
+      <p>Tell us about your project and we'll come out to take a look, talk through your tile options, and give you a clear, honest quote — no strings attached.</p>
+      <div class="c-item">
+        <div class="c-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.62 4.86 2 2 0 0 1 3.6 2.68h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6.06 6.06l.97-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">Phone</div>
+          <div class="c-val"><a href="tel:+6421524559">021 524 559</a></div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">Email</div>
+          <div class="c-val"><a href="mailto:adltiling@xtra.co.nz">adltiling@xtra.co.nz</a></div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">Location</div>
+          <div class="c-val">Christchurch, New Zealand</div>
+        </div>
+      </div>
+      <div class="socials" aria-label="ADL Tiling on social media">
+        <a href="https://www.facebook.com/search/top?q=adl%20tiling%20christchurch" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h2.7l.4-3H13V9.2c0-.9.3-1.5 1.6-1.5H16V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2H7.5v3H10v8h3z"/></svg></a>
+        <a href="https://www.instagram.com/explore/tags/adltiling/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-3.3s0-2.1-.1-3.3c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8a3.1 3.1 0 100-6.2 3.1 3.1 0 000 6.2zm6.3-8.2a1.1 1.1 0 11-2.3 0 1.1 1.1 0 012.3 0z"/></svg></a>
+        <a href="https://www.tiktok.com/search?q=adl%20tiling%20christchurch" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9v2.6c-1.2 0-2.4-.4-3.5-1.1v6.9c0 3.3-2.6 5.8-5.8 5.8-3.1 0-5.6-2.4-5.6-5.5 0-3.2 2.7-5.7 6-5.4v2.8c-.4-.1-.9-.2-1.3-.2-1.4.1-2.4 1.2-2.3 2.6.1 1.4 1.3 2.4 2.7 2.3 1.4-.1 2.3-1.2 2.3-2.6V3h2z"/></svg></a>
+      </div>
+    </div>
+    <div class="cta-card reveal">
+      <h3>Request a Free Quote</h3>
+      <p>Give Andrew a call or send an email with a few details about your project, and we'll arrange a time to come out, talk through your tile options, and give you a clear, no-obligation quote.</p>
+      <a class="cta-btn p" href="tel:+6421524559">Call 021 524 559</a>
+      <a class="cta-btn g" id="emailBtn" href="mailto:adltiling@xtra.co.nz" data-gmail data-user="adltiling" data-domain="xtra.co.nz" data-su="Tiling%20quote%20enquiry" data-body="Hi%20Andrew%2C%0A%0AI%27d%20like%20a%20quote%20for%20some%20tiling.%0A%0AProject%20type%20(bathroom%2Ffloor%2Fkitchen%2Fetc)%3A%20%0ARough%20size%2Flocation%3A%20%0AIdeal%20timing%3A%20%0A%0AThanks%2C%0A">Email ADL Tiling</a>
+      <div class="cta-map">
+        <iframe title="ADL Tiling Limited — Christchurch" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=ADL+Tiling+Limited+Christchurch&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">ADL <span>Tiling Limited</span></span>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="socials" style="margin-top:0">
+      <a href="https://www.facebook.com/search/top?q=adl%20tiling%20christchurch" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h2.7l.4-3H13V9.2c0-.9.3-1.5 1.6-1.5H16V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2H7.5v3H10v8h3z"/></svg></a>
+      <a href="https://www.instagram.com/explore/tags/adltiling/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-3.3s0-2.1-.1-3.3c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8a3.1 3.1 0 100-6.2 3.1 3.1 0 000 6.2zm6.3-8.2a1.1 1.1 0 11-2.3 0 1.1 1.1 0 012.3 0z"/></svg></a>
+      <a href="https://www.tiktok.com/search?q=adl%20tiling%20christchurch" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9v2.6c-1.2 0-2.4-.4-3.5-1.1v6.9c0 3.3-2.6 5.8-5.8 5.8-3.1 0-5.6-2.4-5.6-5.5 0-3.2 2.7-5.7 6-5.4v2.8c-.4-.1-.9-.2-1.3-.2-1.4.1-2.4 1.2-2.3 2.6.1 1.4 1.3 2.4 2.7 2.3 1.4-.1 2.3-1.2 2.3-2.6V3h2z"/></svg></a>
+    </div>
+    <span class="footer-copy">© <span id="yr"></span> ADL Tiling Limited · Christchurch</span>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), {passive:true});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// year
+document.getElementById('yr').textContent = new Date().getFullYear();
+// rotating hero
+const slides = document.querySelectorAll('.hero-slide');
+let si = 0;
+if(slides.length > 1) setInterval(() => {
+  slides[si].classList.remove('active');
+  si = (si + 1) % slides.length;
+  slides[si].classList.add('active');
+}, 5000);
+// email buttons open Gmail compose (mailto fallback) — no contact form
+document.querySelectorAll('a[data-gmail]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var to = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + (a.getAttribute('data-su')||'') + '&body=' + (a.getAttribute('data-body')||'');
+    var w = window.open(url, '_blank');
+    if(!w) location.href = 'mailto:' + to + '?subject=' + (a.getAttribute('data-su')||'') + '&body=' + (a.getAttribute('data-body')||'');
+  });
+});
+</script>
+</body>
+</html>
